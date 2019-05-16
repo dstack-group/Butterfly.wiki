@@ -132,9 +132,3 @@ I campi dello schema *EventWithUserContact* sono i seguenti:
 | ----------- | ----------------- | ------------------------------------------------------------ | ------------ |
 | event       | `Event`           | `{"timestamp": 1557325419, "service": "GITLAB", "projectName": "Butterfly", "projectURL": "http://dstack.gitlab.io/butterfly", "eventId": "123", "eventType": "GITLAB_ISSUE_CREATED", "userEmail": "admin@dstack.it", "title": "New issue", "description": "Some new bugs to fix", "tags": ["Bug"]}` | Record che definisce una struttura uniformata per tutti gli eventi di produzione possibili, estraendo le informazioni più rilevanti dall'evento originale |
 | userContact | `UserSingleContact` | `{"firstname": "Davide", "lastname": "Zanetti", "contact": "SLACK", "contactRef": "DUHV896A" }` | Record che contiene le informazioni base dell'utente destinatario, la piattaforma di contatto scelta e un identificativo univoco di contatto |
-
-# Slack Consumer
-
-Lo **Slack Consumer** ha il compito di ricevere tutti gli eventi prodotti destinati ad utenti in possesso di un account di contatto Slack. Tale consumer riceve solo messaggi dal topic specificato dalla variabile di configurazione `KAFKA_TOPIC`, che di default ha
-valore `contact-slack`. Il tipo dei messaggi consumati è `EventWithUserContact`, un record Avro contenente l'evento da notificare
-e le informazioni di contatto dell'utente a cui va inoltrato tale evento; questo record è spiegato in dettaglio nella sezione [EventWithUserContact](#EventWithUserContact).
